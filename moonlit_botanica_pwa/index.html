@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8c886" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MOONLIT BOTANICA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 背景＆温室ライブキャンバス -->
+    <canvas id="sceneCanvas"></canvas>
+
+    <!-- 上部ステータスバー -->
+    <header class="topbar">
+      <div class="stat-group">
+        <div class="pill day-pill"><span id="weatherIcon">🌙</span> DAY <strong id="dayVal">1</strong></div>
+        <div class="pill gold-pill">🪙 <strong id="goldVal">180</strong></div>
+        <div class="pill dew-pill">💧 <strong id="dewVal">24</strong></div>
+      </div>
+      <div class="top-actions">
+        <button id="timeBtn" class="icon-btn" title="時間帯切替">🌓</button>
+        <button id="muteBtn" class="icon-btn" title="サウンド切替">🔊</button>
+      </div>
+    </header>
+
+    <!-- 通知トースト -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 中央フローティング：温室の直接タップ操作案内 -->
+    <div id="stageOverlay" class="stage-overlay">
+      <div class="pet-bubble hidden" id="petBubble">にゃ〜ん♪</div>
+    </div>
+
+    <!-- メインボトムシート（スマホ親指操作に最適化） -->
+    <section id="drawer" class="drawer">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">温室のプランター</h2>
+        <span id="drawerSub" class="drawer-sub">タップして育てて収穫しよう</span>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </section>
+
+    <!-- 下部タブナビ（スマホ親指ゾーン） -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="garden">
+        <span class="nav-ico">🌿</span>
+        <span>温室</span>
+      </button>
+      <button class="nav-btn" data-tab="fish">
+        <span class="nav-ico">🎣</span>
+        <span>星屑釣り</span>
+      </button>
+      <button class="nav-btn" data-tab="alchemy">
+        <span class="nav-ico">⚗️</span>
+        <span>調合</span>
+      </button>
+      <button class="nav-btn" data-tab="decor">
+        <span class="nav-ico">✨</span>
+        <span>模様替え</span>
+      </button>
+      <button class="nav-btn" data-tab="dex">
+        <span class="nav-ico">📖</span>
+        <span>図鑑</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
