@@ -1,0 +1,14 @@
+{
+  "name": "MOONLIT BOTANICA — 星降る温室の収集箱庭",
+  "short_name": "BOTANICA",
+  "description": "スマホ＆PC両対応。栽培・調合・星屑釣り・猫のお世話・図鑑収集が楽しめる高精細箱庭PWAゲーム",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1321",
+  "theme_color": "#e8c886",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
